@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Temples">
+    <meta name="author" content="Temples">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="50x50" href="assets/images/myImages/maha-shivratri.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- theme css -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- AOS CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <link href="assets/css/main.css" rel="stylesheet">
+    <title>Akkapally Buggaramalingeswara Temple</title>
+</head>
+
+<body>
+
+    <!-- preloader section -->
+    <div class="page-loader">
+        <div class="box">
+            <div class="loader">
+                <img src="assets/images/myImages/loaderLogo.png" alt="Loading" />
+            </div>
+        </div>
+    </div>
+    <!-- page wrapper section -->
+    <div id="wrapper"></div>
+
+    <!-- header-area -->
+    <header>
+        <div id="sticky-header" class="header-area py-2">
+            <div class="container p-2" style="background-color: #ffd3a1;">
+                <div class="row align-items-center">
+                    <div class="col-12 d-flex justify-content-between align-items-center">
+                        <div class="brand">
+                            <a href="index.html">
+                                <img src="assets/images/brand.png" alt="Brand" class="img-fluid" style="height: 40px;">
+                            </a>
+                        </div>
+
+                        <div class="menu-second d-none d-lg-flex align-items-center gap-3">
+                            <a href="index.html">
+                                <img src="assets/images/icons/home.png" alt="Brand" class="img-fluid"
+                                    style="height: 30px;">
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- breadcrumb section -->
+
+    <div class="d-flex">
+        <div class="sidebar d-flex flex-column flex-shrink-0 p-3 text-white">
+            <h4 class="text-center text-white mb-4">Admin Panel</h4>
+            <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+
+                <button class="nav-link active" id="v-pills-profile-tab" data-bs-toggle="pill"
+                    data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile"
+                    aria-selected="false">
+                    <i class='bx bx-user'></i> Enquiries
+                </button>
+                <button class="nav-link " id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home"
+                    type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">
+                    <i class='bx bx-images'></i> Gallery
+                </button>
+                <button class="nav-link" id="v-pills-videos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-videos"
+                    type="button" role="tab" aria-controls="v-pills-videos" aria-selected="false">
+                    <i class='bx bx-video'></i> Videos
+                </button>
+                <button class="nav-link" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                    <i class='bx bx-log-out'></i> Log Out
+                </button>
+
+
+            </div>
+        </div>
+
+        <div class="tab-content" id="v-pills-tabContent">
+            <!-- Gellary -->
+
+            <div class="tab-pane fade" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3>Gallery</h3>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#formModal"
+                        onclick="openAddModal()">
+                        <i class='bx bx-image-add me-1'></i> Add Image
+                    </button>
+                </div>
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr class="table-active">
+                            <th style="width: 100px; text-align: center;">S.no</th>
+                            <th>Image</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="galleryTableBody"></tbody>
+                </table>
+                <!-- Gallery Pagination -->
+                <nav aria-label="Gallery pagination">
+                    <ul class="pagination justify-content-center bg-white" id="galleryPagination"></ul>
+                </nav>
+            </div>
+
+            <!-- Enquires -->
+            <div class="tab-pane fade show active " id="v-pills-profile" role="tabpanel"
+                aria-labelledby="v-pills-profile-tab">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr class="table-active">
+                            <th style="width: 100px; text-align: center;">S.no</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enquiriesTableBody">
+
+                    </tbody>
+                </table>
+                <!-- Enquiries Pagination -->
+                <nav aria-label="Enquiries pagination">
+                    <ul class="pagination justify-content-center bg-white" id="enquiriesPagination"></ul>
+                </nav>
+            </div>
+
+            <!-- Videos -->
+            <div class="tab-pane fade" id="v-pills-videos" role="tabpanel" aria-labelledby="v-pills-videos-tab">
+                <h3 class="mb-4">Videos Management</h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0" id="videoFormTitle">
+                                    <i class='bx bx-plus-circle'></i> Add YouTube Video
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="videoForm">
+                                    <div class="mb-3">
+                                        <label for="youtubeUrl" class="form-label">YouTube URL</label>
+                                        <input type="url" class="form-control" id="youtubeUrl" 
+                                            placeholder="https://www.youtube.com/watch?v=..." required>
+                                    </div>
+                                    <div class="text-end">
+                                        <button type="submit" class="btn btn-primary" id="videoSubmitBtn">
+                                            <i class='bx bx-send'></i> Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr class="table-active">
+                                    <th style="width: 80px; text-align: center;">S.no</th>
+                                    <th style="width: 100px;">Video Preview</th>
+                                    <th style="width: 120px; text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="videosTableBody">
+                            </tbody>
+                        </table>
+                        <!-- Videos Pagination -->
+                        <nav aria-label="Videos pagination">
+                            <ul class="pagination justify-content-center bg-white" id="videosPagination"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- enquiries -->
+
+    </div>
+
+    <!-- My Modal -->
+    <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="modalForm">
+                        <input type="hidden" id="oldFilename">
+                        <div class="mb-3">
+                            <label for="entryName" class="form-label">Image</label>
+                            <input type="file" class="form-control" id="entryName" required />
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary" id="formSubmitBtn">
+                                <i class='bx bx-send me-1'></i> Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Edit Modal -->
+    <div class="modal fade" id="videoEditModal" tabindex="-1" aria-labelledby="videoEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoEditModalLabel">
+                        <i class='bx bx-edit'></i> Edit YouTube Video
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="videoEditForm">
+                        <input type="hidden" id="editModalVideoId">
+                        <div class="mb-3">
+                            <label for="editYoutubeUrl" class="form-label">YouTube URL</label>
+                            <input type="url" class="form-control" id="editYoutubeUrl" 
+                                placeholder="https://www.youtube.com/watch?v=..." required>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class='bx bx-x'></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="videoEditSubmitBtn">
+                                <i class='bx bx-save'></i> Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="modal-body">
+                    <p class="mb-4 fs-5">
+                        <i class='bx bx-log-out fs-3 text-danger'></i><br>
+                        Are you sure you want to logout?
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="logout()">
+                            <i class='bx bx-log-out'></i> Log Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="footer" style="background-color: #ff85001a;">
+        <!--footer top start-->
+        <div class="footer-top ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="row align-items-center text-white text-center text-md-start">
+
+                            <!-- Left Text Section -->
+                            <div class="col-12 col-md-5 order-2 order-md-1 mt-4 text-md-start text-center">
+                                <p class="text-dark mb-0">
+                                    Copyrights © <span class="date_feild">2025</span>. All rights reserved by <br>
+                                    <strong>Akkapally Buggaramalingeswara Temple</strong>
+                                </p>
+                            </div>
+
+                            <!-- Center Logo Section -->
+                            <div class="col-12 col-md-3 order-1 order-md-2 text-center mb-3 mb-md-0">
+                                <a href="#">
+                                    <img src="assets/images/brand.png" alt="logo" style="height: 50px;" />
+                                </a>
+                            </div>
+
+                            <!-- Right Image Section -->
+                            <div class="col-12 col-md-4 order-3 order-md-3 text-center text-md-end mt-3 mt-md-0">
+                                <img src="assets/images/payments/upi.png" class="img-fluid" alt="upi"
+                                    style="max-height: 40px;" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!--footer top end-->
+    </footer>
+
+    <body>
+        <script>
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                alert('You must login first!');
+                window.location.href = 'login.html';
+            }
+        </script>
+        <script>
+            function logout() {
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = 'login.html';
+            }
+        </script>
+
+
+
+        <!-- Enquires -->
+        <script>
+            const ENQUIRY_API = "https://akkapallybuggaramalingeswaratemple.com/enquiry.php";
+            let enquiriesData = [];
+            let enquiriesCurrentPage = 1;
+            const enquiriesPerPage = 5;
+
+            function loadEnquiries() {
+                fetch(ENQUIRY_API)
+                    .then(res => res.json())
+                    .then(data => {
+                        enquiriesData = data.reverse(); // Show latest enquiry first
+                        displayEnquiries();
+                    })
+                    .catch(err => {
+                        alert("Failed to load enquiries!");
+                    });
+            }
+
+            function displayEnquiries() {
+                const tbody = document.getElementById("enquiriesTableBody");
+                tbody.innerHTML = '';
+                
+                const startIndex = (enquiriesCurrentPage - 1) * enquiriesPerPage;
+                const endIndex = startIndex + enquiriesPerPage;
+                const paginatedData = enquiriesData.slice(startIndex, endIndex);
+
+                if (paginatedData.length === 0 && enquiriesData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No enquiries found</td></tr>';
+                } else {
+                    paginatedData.forEach((enq, index) => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td class="text-center">${startIndex + index + 1}</td>
+                                <td>${enq.name}</td>
+                                <td>${enq.email}</td>
+                                <td>${enq.phone}</td>
+                                <td>${enq.location}</td>
+                                <td>${enq.description}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteEnquiry(${enq.id})">
+                                        <i class='bx bx-trash'></i> 
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                renderEnquiriesPagination();
+            }
+
+            function renderEnquiriesPagination() {
+                const pagination = document.getElementById("enquiriesPagination");
+                const totalPages = Math.ceil(enquiriesData.length / enquiriesPerPage);
+                
+                if (totalPages <= 1) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `
+                    <li class="page-item ${enquiriesCurrentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeEnquiriesPage(${enquiriesCurrentPage - 1}); return false;">Previous</a>
+                    </li>
+                `;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `
+                        <li class="page-item ${i === enquiriesCurrentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changeEnquiriesPage(${i}); return false;">${i}</a>
+                        </li>
+                    `;
+                }
+
+                // Next button
+                paginationHTML += `
+                    <li class="page-item ${enquiriesCurrentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeEnquiriesPage(${enquiriesCurrentPage + 1}); return false;">Next</a>
+                    </li>
+                `;
+
+                pagination.innerHTML = paginationHTML;
+            }
+
+            function changeEnquiriesPage(page) {
+                const totalPages = Math.ceil(enquiriesData.length / enquiriesPerPage);
+                if (page < 1 || page > totalPages) return;
+                enquiriesCurrentPage = page;
+                displayEnquiries();
+            }
+
+            function deleteEnquiry(id) {
+                if (!confirm("Are you sure you want to delete this enquiry?")) return;
+
+                fetch(ENQUIRY_API, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ id })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert("Enquiry deleted successfully!");
+                            loadEnquiries();
+                        } else {
+                            alert("Failed to delete enquiry!");
+                        }
+                    })
+                    .catch(err => {
+                        alert("Error deleting enquiry!");
+                    });
+            }
+
+            // Load on page ready
+            document.addEventListener("DOMContentLoaded", loadEnquiries);
+        </script>
+
+        <!-- Gellary -->
+        <script>
+            const API = "https://akkapallybuggaramalingeswaratemple.com/images.php";
+            let editing = false;
+            let galleryData = [];
+            let galleryCurrentPage = 1;
+            const galleryPerPage = 5;
+
+            function loadImages() {
+                fetch(API)
+                    .then(res => res.json())
+                    .then(images => {
+                        galleryData = images.reverse(); // Show latest image first
+                        displayGallery();
+                    });
+            }
+
+            function displayGallery() {
+                const tbody = document.getElementById('galleryTableBody');
+                tbody.innerHTML = '';
+                
+                const startIndex = (galleryCurrentPage - 1) * galleryPerPage;
+                const endIndex = startIndex + galleryPerPage;
+                const paginatedData = galleryData.slice(startIndex, endIndex);
+
+                if (paginatedData.length === 0 && galleryData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No images found</td></tr>';
+                } else {
+                    paginatedData.forEach((img, index) => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td class="text-center">${startIndex + index + 1}</td>
+                                <td>
+                                    <img src="https://akkapallybuggaramalingeswaratemple.com/uploads/${img}?v=${Date.now()}" class="img-thumbnail" style="height:100px;" />
+                                </td>
+                                <td>
+                                    <div class="mt-4">
+                                        <button class="btn btn-warning" onclick="openEditModal('${img}')" data-bs-toggle="modal" data-bs-target="#formModal">
+                                            <i class='bx bx-edit me-1'></i> Edit
+                                        </button>
+                                        <button class="btn btn-danger" onclick="deleteImage('${img}')">
+                                            <i class='bx bx-trash me-1'></i> Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                renderGalleryPagination();
+            }
+
+            function renderGalleryPagination() {
+                const pagination = document.getElementById("galleryPagination");
+                const totalPages = Math.ceil(galleryData.length / galleryPerPage);
+                
+                if (totalPages <= 1) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `
+                    <li class="page-item ${galleryCurrentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeGalleryPage(${galleryCurrentPage - 1}); return false;">Previous</a>
+                    </li>
+                `;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `
+                        <li class="page-item ${i === galleryCurrentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changeGalleryPage(${i}); return false;">${i}</a>
+                        </li>
+                    `;
+                }
+
+                // Next button
+                paginationHTML += `
+                    <li class="page-item ${galleryCurrentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeGalleryPage(${galleryCurrentPage + 1}); return false;">Next</a>
+                    </li>
+                `;
+
+                pagination.innerHTML = paginationHTML;
+            }
+
+            function changeGalleryPage(page) {
+                const totalPages = Math.ceil(galleryData.length / galleryPerPage);
+                if (page < 1 || page > totalPages) return;
+                galleryCurrentPage = page;
+                displayGallery();
+            }
+
+            function openAddModal() {
+                editing = false;
+                document.getElementById("formModalLabel").innerText = "Add Image";
+                document.getElementById("entryName").value = '';
+                document.getElementById("oldFilename").value = '';
+            }
+
+            function openEditModal(filename) {
+                editing = true;
+                document.getElementById("formModalLabel").innerText = "Edit Image";
+                document.getElementById("oldFilename").value = filename;
+            }
+
+            document.getElementById("modalForm").addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const fileInput = document.getElementById("entryName");
+                const file = fileInput.files[0];
+                const formData = new FormData();
+                formData.append("image", file);
+
+                if (!file || !['image/jpeg', 'image/png'].includes(file.type)) {
+                    alert("Please upload a JPG or PNG image.")
+                    return;
+                }
+
+                const submitBtn = document.getElementById("formSubmitBtn");
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = "Processing...";
+
+                try {
+                    if (editing) {
+                        const oldName = document.getElementById("oldFilename").value;
+                        formData.append("old", oldName); // Add old name to formData
+                        const res = await fetch(`${API}?old=${encodeURIComponent(oldName)}`, {
+                            method: "POST", // if PUT doesn't work on server, fallback to POST
+                            body: formData
+                        });
+
+                        const data = await res.json();
+                        if (data.success) {
+                            alert("Image updated")
+                        } else {
+                            alert("Update failed")
+                        }
+                    } else {
+                        const res = await fetch(API, {
+                            method: "POST",
+                            body: formData
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            alert("Image uploaded")
+                        } else {
+                            alert("Upload failed")
+                        }
+                    }
+
+                    bootstrap.Modal.getInstance(document.getElementById('formModal')).hide();
+                    loadImages();
+                    fileInput.value = '';
+                } catch (err) {
+                    alert("Error: " + err.message)
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class='bx bx-send me-1'></i> Submit`;
+                }
+            });
+
+            function deleteImage(filename) {
+                if (!confirm("Are you sure to delete this image?")) return;
+
+                fetch(API, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ filename })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert("Image deleted")
+                            galleryCurrentPage = 1; // Reset to first page
+                            loadImages();
+                        } else {
+                            alert("Delete failed!");
+                        }
+                    });
+            }
+
+            // Load on page load
+            document.addEventListener("DOMContentLoaded", loadImages);
+        </script>
+
+        <!-- Videos Management -->
+        <script>
+            const VIDEOS_API = "https://akkapallybuggaramalingeswaratemple.com/videos.php";
+            let videosData = [];
+            let videosCurrentPage = 1;
+            const videosPerPage = 5;
+
+            // Function to extract YouTube video ID from URL
+                function getYouTubeVideoId(url) {
+                    const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+                    const match = url.match(regExp);
+                    return (match && match[7].length == 11) ? match[7] : null;
+                }
+
+            // Load all videos
+            function loadVideos() {
+                fetch(VIDEOS_API)
+                    .then(res => res.json())
+                    .then(videos => {
+                        videosData = videos.reverse(); // Show latest video first
+                        displayVideos();
+                    })
+                    .catch(err => {
+                        console.error("Failed to load videos:", err);
+                        alert("Failed to load videos!");
+                    });
+            }
+
+            function displayVideos() {
+                const tbody = document.getElementById('videosTableBody');
+                tbody.innerHTML = '';
+                
+                const startIndex = (videosCurrentPage - 1) * videosPerPage;
+                const endIndex = startIndex + videosPerPage;
+                const paginatedData = videosData.slice(startIndex, endIndex);
+                
+                if (paginatedData.length === 0 && videosData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No videos added yet</td></tr>';
+                    return;
+                }
+
+                paginatedData.forEach((video, index) => {
+                    const videoId = getYouTubeVideoId(video.url);
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="text-center">${startIndex + index + 1}</td>
+                            <td>
+                                <iframe src="${embedUrl}" title="YouTube video" allowfullscreen style="width: 100%; height: 150px; border: 1px solid #ddd; border-radius: 4px;"></iframe>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-warning mt-3" onclick="editVideo(${video.id}, '${video.url}')" data-bs-toggle="modal" data-bs-target="#videoEditModal">
+                                    <i class='bx bx-edit'></i> Edit
+                                </button>
+                                <button class="btn btn-sm btn-danger mt-3" onclick="deleteVideo(${video.id})">
+                                    <i class='bx bx-trash'></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                renderVideosPagination();
+            }
+
+            function renderVideosPagination() {
+                const pagination = document.getElementById("videosPagination");
+                const totalPages = Math.ceil(videosData.length / videosPerPage);
+                
+                if (totalPages <= 1) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `
+                    <li class="page-item ${videosCurrentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeVideosPage(${videosCurrentPage - 1}); return false;">Previous</a>
+                    </li>
+                `;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `
+                        <li class="page-item ${i === videosCurrentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changeVideosPage(${i}); return false;">${i}</a>
+                        </li>
+                    `;
+                }
+
+                // Next button
+                paginationHTML += `
+                    <li class="page-item ${videosCurrentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changeVideosPage(${videosCurrentPage + 1}); return false;">Next</a>
+                    </li>
+                `;
+
+                pagination.innerHTML = paginationHTML;
+            }
+
+            function changeVideosPage(page) {
+                const totalPages = Math.ceil(videosData.length / videosPerPage);
+                if (page < 1 || page > totalPages) return;
+                videosCurrentPage = page;
+                displayVideos();
+            }
+
+            // Reset video form
+            function resetVideoForm() {
+                document.getElementById('videoForm').reset();
+            }
+
+            // Edit video - Opens modal with video data
+            function editVideo(id, url) {
+                document.getElementById('editModalVideoId').value = id;
+                document.getElementById('editYoutubeUrl').value = url;
+            }
+
+            // Submit video form (Add new video)
+            document.getElementById('videoForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const url = document.getElementById('youtubeUrl').value.trim();
+                const videoId = getYouTubeVideoId(url);
+                
+                if (!videoId) {
+                    alert('Please enter a valid YouTube URL!');
+                    return;
+                }
+
+                const submitBtn = document.getElementById('videoSubmitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+
+                try {
+                    const response = await fetch(VIDEOS_API, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ url: url })
+                    });
+
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        alert('Video added successfully!');
+                        resetVideoForm();
+                        loadVideos();
+                    } else {
+                        alert(data.message || 'Operation failed!');
+                    }
+                } catch (err) {
+                    console.error('Error:', err);
+                    alert('Error: ' + err.message);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-send"></i> Submit';
+                }
+            });
+
+            // Submit video edit form (Update video from modal)
+            document.getElementById('videoEditForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const url = document.getElementById('editYoutubeUrl').value.trim();
+                const videoId = getYouTubeVideoId(url);
+                
+                if (!videoId) {
+                    alert('Please enter a valid YouTube URL!');
+                    return;
+                }
+
+                const id = document.getElementById('editModalVideoId').value;
+                const submitBtn = document.getElementById('videoEditSubmitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Updating...';
+
+                try {
+                    const response = await fetch(VIDEOS_API, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ id: id, url: url })
+                    });
+
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        alert('Video updated successfully!');
+                        bootstrap.Modal.getInstance(document.getElementById('videoEditModal')).hide();
+                        loadVideos();
+                    } else {
+                        alert(data.message || 'Operation failed!');
+                    }
+                } catch (err) {
+                    console.error('Error:', err);
+                    alert('Error: ' + err.message);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bx bx-save"></i> Update';
+                }
+            });
+
+            // Delete video
+            function deleteVideo(id) {
+                if (!confirm('Are you sure you want to delete this video?')) return;
+
+                fetch(VIDEOS_API, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ id: id })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Video deleted successfully!');
+                        videosCurrentPage = 1; // Reset to first page
+                        loadVideos();
+                    } else {
+                        alert('Failed to delete video!');
+                    }
+                })
+                .catch(err => {
+                    console.error('Error:', err);
+                    alert('Error deleting video!');
+                });
+            }
+
+            // Load videos on page load
+            document.addEventListener("DOMContentLoaded", loadVideos);
+        </script>
+
+        <!-- js file attached -->
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/wow.min.js"></script>
+        <script src="assets/js/owl.carousel.min.js"></script>
+        <script src="assets/js/jquery.magnific-popup.min.js"></script>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/contact.js"></script>
+    </body>
+
+</html>
